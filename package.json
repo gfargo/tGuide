@@ -1,6 +1,6 @@
 {
   "name": "@gfargo/tguide",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "A guiding light for your terminal music apps: it names the chord they are playing, shows which chords go well next and which notes are in them, and plays them for you from your keyboard or a controller's pads. Built with React and Ink.",
   "license": "MIT",
   "repository": "github:gfargo/tGuide",
