@@ -51,6 +51,12 @@ test('fits the smallest window and says so in one too small', (t) => {
   t.regex(show('C major', 30, 10).text(), /needs a bigger window/v)
 })
 
+test('names only the keys that are in the key', (t) => {
+  const { text } = show('D celtic')
+  t.regex(text(), / C {2}D {2}E {2}F {2}G {2}A {2}· /v)
+  t.regex(show('F major').text(), /Bb/v)
+})
+
 test('says what to do before a key is known', (t) => {
   t.regex(show('').text(), /Play a few notes in any app/v)
 })

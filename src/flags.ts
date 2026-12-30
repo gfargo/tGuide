@@ -8,6 +8,11 @@ export const FLAGS = {
   sync: { type: 'boolean', default: true },
   midi: { type: 'string' },
   key: { type: 'string' },
+  // These do nothing, as tGuide makes no sound of its own. Tmusic gives what comes after its `--`
+  // to every app, so the flags they share for sound are taken and left alone.
+  output: { type: 'string' },
+  stream: { type: 'string' },
+  latency: { type: 'number' },
 } as const
 
 /**

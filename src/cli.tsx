@@ -62,6 +62,8 @@ const helpText = (): string => `
                      device's name, such as --midi launchkey. Only pads are
                      listened to, as in auto:pads
     --no-sync        Don't join the other apps. Then tGuide hears nothing
+    --output, --stream and --latency are taken and do nothing: tGuide makes
+    no sound of its own
 
   Hearing the jam
     tPiano, tSynth, tBass and tBand tell tGuide which notes they sound, their

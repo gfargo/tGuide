@@ -23,7 +23,7 @@ import {
 } from '@gfargo/tsoundkit/ink'
 import { actionKeyLabel } from '@gfargo/tsoundkit/keymap'
 import { midiPart, type MidiInput } from '@gfargo/tsoundkit/midi-input'
-import { keyPart, noteSpelling } from '@gfargo/tsoundkit/scales'
+import { inScale, keyPart, noteSpelling } from '@gfargo/tsoundkit/scales'
 import { CannotSuspendError, suspendToShell } from '@gfargo/tsoundkit/terminal'
 import { cellWidth, truncateCells } from '@gfargo/tsoundkit/text'
 import { isTooSmall, TooSmallScreen } from '@gfargo/tsoundkit/too-small'
@@ -327,6 +327,7 @@ function Chords({
           lit={chordTones(picked.chord)}
           root={picked.chord.root}
           nameOf={noteSpelling(scale)}
+          isIn={(note) => inScale(note, scale)}
           octaves={octaves}
           color={lightColor(picked.light)}
         />
@@ -393,7 +394,9 @@ function Row({
   const withNumbers = cell >= 8
   return (
     <Text wrap="truncate-end">
-      <Text dimColor>{(row === 'plain' ? '1–8' : '⇧').padEnd(LABEL)}</Text>
+      <Text dimColor>
+        {(row === 'plain' ? `1–${columns}` : '⇧').padEnd(LABEL)}
+      </Text>
       {names.map((each, column) => {
         if (each === undefined) {
           return <Text key={column}>{' '.repeat(cell)}</Text>

@@ -20,6 +20,10 @@ export type KeyboardProps = {
   */
   readonly root: number
   readonly nameOf: (note: number) => string
+  /**
+  Whether a note is in the key. One that isn't has no name on it.
+  */
+  readonly isIn: (note: number) => boolean
   readonly octaves: number
   readonly color: string | undefined
 }
@@ -33,6 +37,7 @@ export default function Keyboard({
   lit,
   root,
   nameOf,
+  isIn,
   octaves,
   color,
 }: KeyboardProps) {
@@ -65,7 +70,11 @@ export default function Keyboard({
             <Text key={white}>
               {WHITE.includes((black % 12) as 0)
                 ? '  '
-                : look(black, nameOf(black).padEnd(2), '▄▄')}{' '}
+                : look(
+                    black,
+                    nameOf(black).padEnd(2),
+                    isIn(black) ? nameOf(black).padEnd(2) : '▄▄'
+                  )}{' '}
             </Text>
           )
         })}
@@ -73,7 +82,11 @@ export default function Keyboard({
       <Text>
         {whites.map((white) => (
           <Text key={white}>
-            {look(white, ` ${nameOf(white)} `, ` ${nameOf(white)} `)}
+            {look(
+              white,
+              ` ${nameOf(white)} `,
+              isIn(white) ? ` ${nameOf(white)} ` : ' · '
+            )}
           </Text>
         ))}
       </Text>

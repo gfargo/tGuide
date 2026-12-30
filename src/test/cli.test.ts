@@ -25,3 +25,8 @@ test('the help says what it listens to, for tmusic', (t) => {
   t.regex(stdout, /auto:pads/v)
   t.regex(stdout, /Shift\+1 to 8/v)
 })
+
+test('takes the flags for sound that tmusic gives every app', (t) => {
+  const { code } = run('chords', 'Am', '--output', 'none', '--latency', '0.1')
+  t.is(code, 0)
+})
