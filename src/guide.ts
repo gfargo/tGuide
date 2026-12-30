@@ -180,6 +180,7 @@ export class Guide {
       }),
       key.listen(() => {
         this.pickedPlace = undefined
+        this.guessKey()
         this.changed()
       }),
     ]
@@ -431,7 +432,6 @@ export class Guide {
     const passed = Math.min(0.5, Math.max(0, time - this.tickedAt))
     this.tickedAt = time
     const sounding = this.soundingNotes()
-
     if (sounding.size === 0) {
       return
     }
@@ -531,13 +531,12 @@ export class Guide {
   }
 
   /**
-  Forget the notes that ended when the bass goes to another note than
-  the chord's root.
+  Forget the notes that ended when the bass goes to another note than the
+  chord's root.
   */
   private forgetBefore(struck: readonly number[]): void {
     const low = Math.min(...struck)
     const sounding = this.soundingNotes()
-
     if (
       low >= BASS_BELOW ||
       low > Math.min(...sounding) ||

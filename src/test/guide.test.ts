@@ -128,6 +128,17 @@ test('guesses the key from what is played, and gives it to the jam', (t) => {
   t.true(guide.isGuess)
 })
 
+test('without the key it had, it guesses from what was played in it', (t) => {
+  const { guide, jam } = makeGuide('D celtic')
+  for (const note of [50, 57, 60, 62, 64, 65, 67, 69, 72, 50]) {
+    jam.sound('tpiano', note)
+  }
+
+  guide.toggleKey()
+  t.is(guide.scale?.name, 'D celtic')
+  t.true(guide.isGuess)
+})
+
 test('its own chords say nothing about the key', (t) => {
   const { guide, jam, pass } = makeGuide('C major')
   guide.toggleKey()
