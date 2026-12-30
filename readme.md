@@ -97,7 +97,7 @@ In a tmusic jam tGuide has the pads before tDrums does. `--midi-pads drums` give
 
 ## Settings
 
-`settings.json` in `~/.config/tguide` (on Windows, `%APPDATA%\tguide`) can hold `midi`, `theme` (`auto`, `dark` or `light`) and `keys`, to move the shared keys. `tguide --help` lists them.
+`settings.json` in tGuide's config folder (`~/Library/Application Support/tguide` on macOS, `~/.config/tguide` on Linux, `%APPDATA%\tguide` on Windows) can hold `midi`, `theme` (`auto`, `dark` or `light`) and `keys`, to move the shared keys. `tguide --help` lists them.
 
 ## Development
 
