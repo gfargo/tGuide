@@ -1,0 +1,78 @@
+{
+  "name": "@gfargo/tguide",
+  "version": "0.0.0",
+  "description": "A guiding light for your terminal music apps: it names the chord they are playing, shows which chords go well next and which notes are in them, and plays them for you from your keyboard or a controller's pads. Built with React and Ink.",
+  "license": "MIT",
+  "repository": "github:gfargo/tGuide",
+  "homepage": "https://github.com/gfargo/tGuide#readme",
+  "bugs": "https://github.com/gfargo/tGuide/issues",
+  "author": "gfargo",
+  "type": "module",
+  "bin": {
+    "tguide": "./dist/bin.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "prestart": "yarn build",
+    "start": "node dist/bin.js",
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "prepack": "yarn build",
+    "lint": "prettier --check . && xo",
+    "lint:fix": "prettier --write . && xo --fix",
+    "pretest": "yarn build",
+    "test": "ava",
+    "screenshots": "tsoundkit-shots"
+  },
+  "files": [
+    "dist",
+    "!dist/test",
+    "changelog.md"
+  ],
+  "keywords": [
+    "chords",
+    "harmony",
+    "music-theory",
+    "scales",
+    "midi",
+    "launchkey",
+    "terminal",
+    "cli",
+    "tui",
+    "ink",
+    "react",
+    "music"
+  ],
+  "dependencies": {
+    "@gfargo/tsoundkit": "^0.41.0",
+    "ink": "^8.0.0",
+    "meow": "^14.1.0",
+    "react": "^19.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19.3.0",
+    "ava": "^8.6.0",
+    "eslint-config-xo-react": "^0.34.0",
+    "ink-testing-library": "^4.0.0",
+    "prettier": "^3.10.0",
+    "typescript": "^6.0.3",
+    "xo": "^5.0.1"
+  },
+  "optionalDependencies": {
+    "@julusian/midi": "^3.9.0"
+  },
+  "ava": {
+    "files": [
+      "dist/**/*.test.js"
+    ],
+    "environmentVariables": {
+      "NO_COLOR": "1"
+    }
+  }
+}
