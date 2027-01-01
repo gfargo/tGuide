@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/gfargo/tGuide/compare/v0.1.1...v0.1.2) (2027-01-01)
+
+
+### 🐞 Bug Fixes
+
+* say that playing chords needs MIDI on ([#5](https://github.com/gfargo/tGuide/issues/5)) ([92e3cd7](https://github.com/gfargo/tGuide/commit/92e3cd73d91a21690764955969bf2301a946e30c))
+
 ## [0.1.1](https://github.com/gfargo/tGuide/compare/v0.1.0...v0.1.1) (2027-01-01)
 
 
