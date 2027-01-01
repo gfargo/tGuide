@@ -5,6 +5,16 @@ import { makeGuide } from './helpers.js'
 const names = (chords: ReadonlyArray<{ chord: { name: string } }>) =>
   chords.map(({ chord }) => chord.name)
 
+test('a second copy is named as it names itself, and takes no chords as drums', (t) => {
+  t.is(appName('tpiano-2'), 'tPiano 2')
+  t.is(appName('tpiano'), 'tPiano')
+  const { guide, jam } = makeGuide('C major')
+  jam.activeApp = 'tpiano-2'
+  t.is(guide.target, 'tPiano 2')
+  jam.activeApp = 'tdrums-2'
+  t.is(guide.target, undefined)
+})
+
 test('names the chord the apps make together', (t) => {
   const { guide, jam, pass } = makeGuide('D celtic')
   t.is(guide.current, undefined)

@@ -8,6 +8,7 @@ import {
   type NextChord,
 } from '@gfargo/tsoundkit/harmony'
 import { guessScales } from '@gfargo/tsoundkit/hear'
+import { readCopyName } from '@gfargo/tsoundkit/copies'
 import type { JamPort } from '@gfargo/tsoundkit/jam'
 import { MessageBoard } from '@gfargo/tsoundkit/messages'
 import {
@@ -100,8 +101,13 @@ const NOT_CHORDS: ReadonlySet<string> = new Set(['tdrums'])
 /**
 An app's name as it is written, from the one it joins with.
 */
-export const appName = (app: string): string =>
-  /^t[a-z]/v.test(app) ? `t${app[1]!.toUpperCase()}${app.slice(2)}` : app
+export const appName = (name: string): string => {
+  const { app, number } = readCopyName(name)
+  const title = /^t[a-z]/v.test(app)
+    ? `t${app[1]!.toUpperCase()}${app.slice(2)}`
+    : app
+  return number === 1 ? title : `${title} ${number}`
+}
 
 /**
 A chord in its place, with how well it follows what sounds now.
@@ -231,7 +237,9 @@ export class Guide {
   */
   get target(): string | undefined {
     const app = this.jam?.playNotes && this.jam.activeApp
-    return app === undefined || NOT_CHORDS.has(app) ? undefined : appName(app)
+    return app === undefined || NOT_CHORDS.has(readCopyName(app).app)
+      ? undefined
+      : appName(app)
   }
 
   /**
@@ -649,7 +657,7 @@ export class Guide {
 
   private whyNot(): string {
     const app = this.jam?.activeApp
-    return app !== undefined && NOT_CHORDS.has(app)
+    return app !== undefined && NOT_CHORDS.has(readCopyName(app).app)
       ? `${appName(app)} can't play a chord: go to another app first`
       : 'No app here takes chords: start the jam with tmusic, such as tmusic piano bass guide'
   }
