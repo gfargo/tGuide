@@ -1,9 +1,19 @@
 import test from 'ava'
-import { appName } from '../guide.js'
+import { appTitle } from '@gfargo/tsoundkit/copies'
 import { makeGuide } from './helpers.js'
 
 const names = (chords: ReadonlyArray<{ chord: { name: string } }>) =>
   chords.map(({ chord }) => chord.name)
+
+test('a second copy is named as it names itself, and takes no chords as drums', (t) => {
+  t.is(appTitle('tpiano-2'), 'tPiano 2')
+  t.is(appTitle('tpiano'), 'tPiano')
+  const { guide, jam } = makeGuide('C major')
+  jam.activeApp = 'tpiano-2'
+  t.is(guide.target, 'tPiano 2')
+  jam.activeApp = 'tdrums-2'
+  t.is(guide.target, undefined)
+})
 
 test('names the chord the apps make together', (t) => {
   const { guide, jam, pass } = makeGuide('D celtic')
@@ -177,6 +187,6 @@ test('looks at a chord with the arrows until another is played', (t) => {
 })
 
 test('writes the names of apps as they do', (t) => {
-  t.is(appName('tpiano'), 'tPiano')
-  t.is(appName('other'), 'other')
+  t.is(appTitle('tpiano'), 'tPiano')
+  t.is(appTitle('other'), 'other')
 })
