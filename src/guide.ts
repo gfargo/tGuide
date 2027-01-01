@@ -645,9 +645,14 @@ export class Guide {
   }
 
   private whyNot(): string {
-    const app = this.jam?.activeApp
+    if (this.jam === undefined) {
+      return 'No app here takes chords: start the jam with tmusic, such as tmusic piano bass guide'
+    }
+
+    const app = this.jam.activeApp
+    // Apps take turns only where they take MIDI, so with it off none has one.
     return app !== undefined && NOT_CHORDS.has(readCopyName(app).app)
       ? `${appTitle(app)} can't play a chord: go to another app first`
-      : 'No app here takes chords: start the jam with tmusic, such as tmusic piano bass guide'
+      : 'No app here takes chords: that needs MIDI on and an app to play them, such as tmusic piano guide'
   }
 }

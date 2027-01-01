@@ -1,5 +1,6 @@
 import test from 'ava'
 import { appTitle } from '@gfargo/tsoundkit/copies'
+import { Guide } from '../guide.js'
 import { makeGuide } from './helpers.js'
 
 const names = (chords: ReadonlyArray<{ chord: { name: string } }>) =>
@@ -113,8 +114,11 @@ test('says why a chord does not play', (t) => {
   t.regex(guide.messages.current()?.text ?? '', /tDrums can't play a chord/v)
   jam.activeApp = undefined
   guide.play({ row: 'plain', column: 0 })
-  t.regex(guide.messages.current()?.text ?? '', /tmusic piano bass guide/v)
+  t.regex(guide.messages.current()?.text ?? '', /needs MIDI on and an app/v)
   t.deepEqual(jam.played, [])
+  const alone = new Guide({ now: () => 0 })
+  alone.play({ row: 'plain', column: 0 })
+  t.notRegex(alone.messages.current()?.text ?? '', /MIDI/v)
 })
 
 test('guesses the key from what is played, and gives it to the jam', (t) => {
