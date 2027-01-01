@@ -8,7 +8,7 @@ import {
   type NextChord,
 } from '@gfargo/tsoundkit/harmony'
 import { guessScales } from '@gfargo/tsoundkit/hear'
-import { readCopyName } from '@gfargo/tsoundkit/copies'
+import { appTitle, readCopyName } from '@gfargo/tsoundkit/copies'
 import type { JamPort } from '@gfargo/tsoundkit/jam'
 import { MessageBoard } from '@gfargo/tsoundkit/messages'
 import {
@@ -97,17 +97,6 @@ const KEY_VELOCITY = 84
 The apps that make a chord of other notes than it has: tDrums plays drums.
 */
 const NOT_CHORDS: ReadonlySet<string> = new Set(['tdrums'])
-
-/**
-An app's name as it is written, from the one it joins with.
-*/
-export const appName = (name: string): string => {
-  const { app, number } = readCopyName(name)
-  const title = /^t[a-z]/v.test(app)
-    ? `t${app[1]!.toUpperCase()}${app.slice(2)}`
-    : app
-  return number === 1 ? title : `${title} ${number}`
-}
 
 /**
 A chord in its place, with how well it follows what sounds now.
@@ -226,7 +215,7 @@ export class Guide {
   get sources(): string[] {
     const names = new Set<string>()
     for (const { app } of this.notes.values()) {
-      names.add(appName(app))
+      names.add(appTitle(app))
     }
 
     return [...names]
@@ -239,7 +228,7 @@ export class Guide {
     const app = this.jam?.playNotes && this.jam.activeApp
     return app === undefined || NOT_CHORDS.has(readCopyName(app).app)
       ? undefined
-      : appName(app)
+      : appTitle(app)
   }
 
   /**
@@ -658,7 +647,7 @@ export class Guide {
   private whyNot(): string {
     const app = this.jam?.activeApp
     return app !== undefined && NOT_CHORDS.has(readCopyName(app).app)
-      ? `${appName(app)} can't play a chord: go to another app first`
+      ? `${appTitle(app)} can't play a chord: go to another app first`
       : 'No app here takes chords: start the jam with tmusic, such as tmusic piano bass guide'
   }
 }
