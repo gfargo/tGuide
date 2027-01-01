@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/gfargo/tGuide/compare/v0.1.0...v0.1.1) (2027-01-01)
+
+
+### 🐞 Bug Fixes
+
+* know a second copy of an app ([#3](https://github.com/gfargo/tGuide/issues/3)) ([c351fa1](https://github.com/gfargo/tGuide/commit/c351fa1b05b8140b55df66edd8f20e105f5cfd89))
+
 ## 0.1.0 (2026-12-30)
 
 
